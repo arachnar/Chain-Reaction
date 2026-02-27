@@ -63,14 +63,19 @@ def generateText(start, additionalWords):
 
     return output
 
+def chooseStartFrom(model):
+    dictList = []
+    for key, inner in model.items():
+        for i in range(len(inner)):
+            dictList.append(key)
+    
+    return dictList[random.randint(0, len(dictList) - 1)]
+
 def main():
     trainmodel(tokens,model)
 
-    while True:
-
-        startWord = input("Enter 2 starting words: ")
-        
+    while True:        
         words = int(input("How many words do you want? "))
-        print(generateText(split(startWord, " ", "|"),words))
+        print(generateText(chooseStartFrom(model),words))
 
 main()
